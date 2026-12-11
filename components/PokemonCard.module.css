@@ -1,0 +1,19 @@
+.selected {
+    background-color: #c5e8e0;
+    border: 2px solid #8bc9b9;
+}
+
+.detailsLink {
+    display: inline-block;
+    background-color: #e6d6ff;
+    color: #655083;
+    padding: 10px 15px;
+    margin: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.detailsLink:hover {
+    background-color: #d6bff8;
+}

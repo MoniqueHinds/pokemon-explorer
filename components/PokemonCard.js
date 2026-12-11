@@ -1,3 +1,5 @@
+import Link from "next/link";
+import styles from "./PokemonCard.module.css";
 
 export default function PokemonCard({
     pokemon,
@@ -6,7 +8,9 @@ export default function PokemonCard({
     teamFull
 }) {
     return (
-        <div className="pokemon-card">
+        <div
+            className={`pokemon-card ${isAdded ? styles.selected : ""}`}
+        >
             <img
                 src={pokemon.image}
                 alt={pokemon.name}
@@ -25,6 +29,13 @@ export default function PokemonCard({
             <p>HP: {pokemon.hp}</p>
             <p>Attack: {pokemon.attack}</p>
             <p>Defense: {pokemon.defense}</p>
+
+            <Link
+                href={`/pokemon/${pokemon.id}`}
+                className={styles.detailsLink}
+            >
+                View Details
+            </Link>
 
             {/* disable button if pokemon is added or team is full */}
             <button
