@@ -31,10 +31,15 @@ export function TeamProvider({ children }) {
         );
     }
 
+    // clear all pokemon from the team
+    function clearTeam() {
+        setTeam([]);
+    }
+
     // share team data between pages
     return (
         <TeamContext.Provider
-            value={{ team, addPokemon, removePokemon }}
+            value={{ team, addPokemon, removePokemon, clearTeam }}
         >
             {children}
         </TeamContext.Provider>

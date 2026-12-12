@@ -6,7 +6,7 @@ import { useTeam } from "../providers";
 import TeamCard from "../../components/TeamCard";
 
 export default function Team() {
-    const { team, removePokemon } = useTeam();
+    const { team, removePokemon, clearTeam } = useTeam();
 
     return (
         <main className="container">
@@ -15,6 +15,7 @@ export default function Team() {
             <p>
                 You have selected {team.length} out of 6 Pokémon.
             </p>
+            <p>Available spaces: {6 - team.length}</p>
 
             {team.length === 0 ? (
                 <div>
@@ -27,15 +28,22 @@ export default function Team() {
                     </div>
                 </div>
             ) : (
-                <div className="pokemon-grid">
-                    {team.map((p) => (
-                        <TeamCard
-                            key={p.id}
-                            pokemon={p}
-                            onRemove={removePokemon}
-                        />
-                    ))}
-                </div>
+                <>
+                    <div className="pokemon-grid">
+                        {team.map((p) => (
+                            <TeamCard
+                                key={p.id}
+                                pokemon={p}
+                                onRemove={removePokemon}
+                            />
+                        ))}
+                    </div>
+                    <div className="team-actions">
+                        <button onClick={clearTeam}>
+                            Clear Team
+                        </button>
+                    </div>
+                </>
             )}
         </main>
     );
