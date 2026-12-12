@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Pokémon Explorer
 
-First, run the development server:
+## Project Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Pokemon Explorer is an application created using
+React and Next.js. It allows users to search for
+Pokemon, view their information and build a team
+of Pokemon.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This application uses PokeAPI to retrieve it's Pokemon
+information including names, images, types and stats.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Technologies Used
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js
+- React
+- JavaScript
+- CSS and CSS Modules
+- PokeAPI
 
-## Learn More
+## Pages and Routing
 
-To learn more about Next.js, take a look at the following resources:
+### Home
+introduces the website and includes a Learn More button.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Explore
+Displays Pokemon from the PokeAPI. Users can search 
+Pokemon and add Pokemon to their team.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### My Team
+Displays your selected Pokemon abd users can remove individual
+Pokemon or clear the entire team.
 
-## Deploy on Vercel
+### Pokemon Details
+Uses dynamic routing through /pokemon/[id] to
+display additional info like height, weight and base stats.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Components
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Navbar.js - navigation between pages
+- PokemonCard.js - displays Pokemon information and buttons
+- TeamCard.js - displays selected Pokemon and a remove button
+
+## State Management
+
+React useState manages search results, loading states,
+errors and selected Pokémon.
+
+React Context in providers.js shares the selected
+Pokémon team between pages.
+
+Props pass Pokémon information and event handlers
+between components.
+
+## API Integration
+
+Pokémon data is retrieved from:
+
+https://pokeapi.co/api/v2/
+
+The application uses fetch to retrieve JSON data
+and display Pokémon information.
+
+## Running the Project
+
+1. Run npm install
+2. Run npm run dev
+3. Open http://localhost:3000
+
+## Developer
+
+Monique Hinds
+CPAN144 Group Project
