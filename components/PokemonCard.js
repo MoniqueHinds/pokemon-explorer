@@ -16,6 +16,7 @@ export default function PokemonCard({
                 alt={pokemon.name}
                 width="140"
                 height="140"
+                loading="lazy"
             />
 
             <h3>
